@@ -224,11 +224,13 @@ The application is pre-configured for one-click deployment on [Vercel](https://v
 
 1. Push your repository to GitHub.
 2. Import the project in Vercel.
-3. Select **Vite** as the framework preset (or let `vercel.json` automatically configure root build settings).
-4. Configure build settings:
+3. Keep **Root Directory** set to the repository root.
+4. Select **Vite** as the framework preset (or let `vercel.json` automatically configure build settings).
+5. Configure build settings:
+   - **Install Command**: `npm --prefix frontend ci`
    - **Build Command**: `npm --prefix frontend run build`
    - **Output Directory**: `frontend/dist`
-5. Click **Deploy**.
+6. Click **Deploy**.
 
 ---
 
