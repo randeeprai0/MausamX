@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { Analytics } from '@vercel/analytics/react';
 import { SettingsProvider } from './context/SettingsContext';
 import { WeatherProvider, useWeather } from './context/WeatherContext';
 import { Header } from './components/layout/Header';
@@ -130,6 +131,9 @@ const DashboardContent: React.FC = () => {
         isOpen={isSettingsOpen}
         onClose={() => setIsSettingsOpen(false)}
       />
+
+      {/* Vercel Web Analytics */}
+      <Analytics />
     </div>
   );
 };
