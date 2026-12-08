@@ -10,7 +10,7 @@ export const Footer: React.FC = () => {
     : 'Recently';
 
   return (
-    <footer className="mt-12 w-full border-t border-white/10 bg-slate-950/90 px-4 py-10 text-slate-400">
+    <footer className="relative z-10 mt-12 w-full border-t border-white/10 bg-slate-950/90 px-4 py-10 text-slate-400">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">

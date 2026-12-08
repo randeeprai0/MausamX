@@ -85,20 +85,6 @@ export const Header: React.FC<HeaderProps> = ({ onOpenFavorites, onOpenSettings 
           <SearchBar />
         </div>
 
-        <nav aria-label="Legal pages" className="w-full md:w-auto">
-          <details className="group relative">
-            <summary className="flex w-fit cursor-pointer list-none items-center gap-2 rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-xs font-semibold text-slate-200 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400">
-              Legal
-              <span aria-hidden="true" className="text-slate-400 transition-transform group-open:rotate-180">⌄</span>
-            </summary>
-            <div className="absolute left-0 top-full z-50 mt-2 min-w-48 overflow-hidden rounded-xl border border-white/10 bg-slate-900 p-1 shadow-xl md:left-auto md:right-0">
-              <a href="/privacy-policy" className="block rounded-lg px-3 py-2 text-xs text-slate-200 hover:bg-white/10 hover:text-white">Privacy Policy</a>
-              <a href="/terms-of-use" className="block rounded-lg px-3 py-2 text-xs text-slate-200 hover:bg-white/10 hover:text-white">Terms of Use</a>
-              <a href="/cookie-preferences" className="block rounded-lg px-3 py-2 text-xs text-slate-200 hover:bg-white/10 hover:text-white">Cookie Preferences</a>
-            </div>
-          </details>
-        </nav>
-
         {/* Desktop Controls Suite */}
         <div className="hidden md:flex items-center gap-2.5">
           {/* Current Geolocation Button */}
