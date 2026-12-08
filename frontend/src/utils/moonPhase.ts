@@ -64,7 +64,7 @@ export function getMoonPhase(location?: GeoLocation | null, date: Date = new Dat
     phaseLabel = 'Full Moon';
     svgPath = `M ${cx},${topY} A ${R},${R} 0 1,0 ${cx},${botY} A ${R},${R} 0 1,0 ${cx},${topY} Z`;
   }
-  // 3. Waxing phases (0.025 to 0.475) -> Northern hemisphere: right side illuminated
+  // 3. Waxing phases (0.025 to 0.475) -> right side illuminated
   else if (phase < 0.475) {
     const p = phase / 0.5; // Normalized progress 0 to 1
     const Rx = Math.max(0.1, R * Math.abs(2 * p - 1)).toFixed(1);
@@ -83,7 +83,7 @@ export function getMoonPhase(location?: GeoLocation | null, date: Date = new Dat
 
     svgPath = `M ${cx},${topY} A ${R},${R} 0 0,1 ${cx},${botY} A ${Rx},${R} 0 0,${sweep} ${cx},${topY} Z`;
   }
-  // 4. Waning phases (0.525 to 0.975) -> Northern hemisphere: left side illuminated
+  // 4. Waning phases (0.525 to 0.975) -> left side illuminated
   else {
     const p = (phase - 0.5) / 0.5; // Normalized progress 0 to 1
     const Rx = Math.max(0.1, R * Math.abs(2 * p - 1)).toFixed(1);

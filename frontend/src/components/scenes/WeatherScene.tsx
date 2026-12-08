@@ -1,4 +1,5 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { GeoLocation } from '../../types/location';
 import { getCitySceneryType, SceneryType } from '../../utils/cityTheme';
 import { getMoonPhase } from '../../utils/moonPhase';
@@ -77,6 +78,8 @@ interface CelestialProps {
 }
 
 const CelestialBody: React.FC<CelestialProps> = ({ isDay, location }) => {
+  const [isPreviewPinned, setIsPreviewPinned] = React.useState(false);
+
   if (isDay) {
     return (
       <div
@@ -104,23 +107,31 @@ const CelestialBody: React.FC<CelestialProps> = ({ isDay, location }) => {
   const moonInfo = getMoonPhase(location);
   const { phaseType, phaseLabel, illumination, svgPath, isSouthernHemisphere } = moonInfo;
 
-  return (
-    <div
-      className="absolute pointer-events-none transition-all duration-1000"
+  return createPortal((
+    <button
+      type="button"
+      className="group fixed pointer-events-auto rounded-full transition-all duration-1000 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200/80 focus-visible:ring-offset-4 focus-visible:ring-offset-transparent"
       style={{
         left: '14%',
         top: '48%',
         width: 82,
         height: 82,
+        zIndex: 60,
         filter: illumination > 5 ? 'drop-shadow(0 0 30px rgba(255, 255, 255, 0.85))' : 'drop-shadow(0 0 12px rgba(255, 255, 255, 0.25))',
       }}
-      aria-hidden="true"
-      title={`${phaseLabel} (${illumination}% illuminated)`}
+      aria-label={`Current moon phase: ${phaseLabel}, ${illumination}% illuminated. Tap to ${isPreviewPinned ? 'hide' : 'show'} details.`}
+      aria-describedby="moon-phase-preview"
+      aria-expanded={isPreviewPinned}
+      onClick={() => setIsPreviewPinned((pinned) => !pinned)}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') setIsPreviewPinned(false);
+      }}
     >
       <svg
         viewBox="0 0 82 82"
-        className="w-full h-full animate-float"
+        className="w-full h-full"
         style={isSouthernHemisphere ? { transform: 'scale(-1, 1)', transformOrigin: '41px 41px' } : undefined}
+        aria-hidden="true"
       >
         <defs>
           {phaseType !== 'new' && (
@@ -185,8 +196,34 @@ const CelestialBody: React.FC<CelestialProps> = ({ isDay, location }) => {
           />
         )}
       </svg>
-    </div>
-  );
+      <span
+        id="moon-phase-preview"
+        role="tooltip"
+        className={`pointer-events-none absolute left-0 top-[calc(100%+12px)] z-50 flex w-60 items-center gap-3 rounded-2xl border border-white/15 bg-slate-950/85 p-3 text-left text-white shadow-2xl shadow-black/40 backdrop-blur-xl transition-all duration-200 ${
+          isPreviewPinned
+            ? 'visible translate-y-0 opacity-100'
+            : 'invisible translate-y-2 opacity-0 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:visible group-focus-visible:translate-y-0 group-focus-visible:opacity-100'
+        }`}
+      >
+        <svg
+          viewBox="0 0 82 82"
+          className="h-14 w-14 shrink-0 drop-shadow-[0_0_14px_rgba(255,255,255,0.3)]"
+          style={isSouthernHemisphere ? { transform: 'scale(-1, 1)' } : undefined}
+          aria-hidden="true"
+        >
+          <circle cx="41" cy="41" r="30" fill="#0a1526" stroke="rgba(255,255,255,0.3)" strokeWidth="1" />
+          {phaseType !== 'new' && <path d={svgPath} fill="url(#moonSurface)" />}
+        </svg>
+        <span className="min-w-0">
+          <span className="block text-xs font-semibold tracking-wide text-white">{phaseLabel}</span>
+          <span className="mt-1 block text-[11px] text-slate-300">{illumination}% illuminated</span>
+          <span className="mt-2 block h-1 overflow-hidden rounded-full bg-white/15">
+            <span className="block h-full rounded-full bg-sky-200" style={{ width: `${illumination}%` }} />
+          </span>
+        </span>
+      </span>
+    </button>
+  ), document.body);
 };
 
 /* ─────────────────────────────────────────────────────────────
@@ -844,7 +881,6 @@ export const WeatherScene: React.FC<WeatherSceneProps> = ({
     <div
       className="fixed inset-0 w-full h-full overflow-hidden pointer-events-none transition-colors duration-1000"
       style={{ zIndex: 0 }}
-      aria-hidden="true"
     >
       {/* SVG Defs for glow filters & gradients */}
       <CommonDefs />
@@ -853,6 +889,7 @@ export const WeatherScene: React.FC<WeatherSceneProps> = ({
       <div
         className="absolute inset-0 transition-all duration-1000"
         style={{ background: skyBackground }}
+        aria-hidden="true"
       />
 
       {/* 2. Stars & Shooting Star (if Night) */}

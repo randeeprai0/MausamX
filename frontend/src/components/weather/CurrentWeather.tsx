@@ -62,7 +62,7 @@ export const CurrentWeather: React.FC = () => {
     if (todayMax === undefined || todayMin === undefined) return null;
     const maxVal = Math.round(todayMax);
     const minVal = Math.round(todayMin);
-    return `${maxVal}°/${minVal}°${tempUnitSym}`;
+    return `${maxVal}°/${minVal}${tempUnitSym}`;
   };
 
   return (

@@ -50,6 +50,7 @@ describe('getMoonPhase', () => {
     const crescentMoon = getMoonPhase(null, crescentDate);
     expect(crescentMoon.phaseType).toBe('waxing-crescent');
     expect(crescentMoon.svgPath).toContain('A');
+    expect(crescentMoon.svgPath).toContain('0 0,0');
 
     // Day ~7.4 (First Quarter / Half Moon)
     const quarterDate = new Date(refNewMoon.getTime() + 7.4 * 24 * 60 * 60 * 1000);
@@ -63,6 +64,7 @@ describe('getMoonPhase', () => {
     const fullMoon = getMoonPhase(null, fullDate);
     expect(fullMoon.phaseType).toBe('full');
     expect(fullMoon.illumination).toBeGreaterThan(95);
+    expect(fullMoon.svgPath).toContain('A 30,30 0 1,0');
 
     // Day ~22.1 (Last Quarter / Half Moon)
     const lastQuarterDate = new Date(refNewMoon.getTime() + 22.1 * 24 * 60 * 60 * 1000);
@@ -70,6 +72,18 @@ describe('getMoonPhase', () => {
     expect(lastHalfMoon.phaseType).toBe('last-quarter');
     expect(lastHalfMoon.illumination).toBeGreaterThan(45);
     expect(lastHalfMoon.illumination).toBeLessThan(55);
+    expect(lastHalfMoon.svgPath).toContain('0 0,0');
+  });
+
+  it('uses the wide illuminated side for gibbous phases', () => {
+    const refNewMoon = new Date('2024-01-11T11:57:00Z');
+    const waxingGibbousDate = new Date(refNewMoon.getTime() + 11 * 24 * 60 * 60 * 1000);
+    const waningGibbousDate = new Date(refNewMoon.getTime() + 18 * 24 * 60 * 60 * 1000);
+
+    expect(getMoonPhase(null, waxingGibbousDate).phaseType).toBe('waxing-gibbous');
+    expect(getMoonPhase(null, waxingGibbousDate).svgPath).toContain('0 0,1');
+    expect(getMoonPhase(null, waningGibbousDate).phaseType).toBe('waning-gibbous');
+    expect(getMoonPhase(null, waningGibbousDate).svgPath).toContain('0 0,0');
   });
 });
 
