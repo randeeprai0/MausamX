@@ -18,6 +18,7 @@ interface WeatherSceneProps {
   themeType: ThemeType;
   location?: GeoLocation | null;
   isDay?: boolean;
+  isHomeVisible: boolean;
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -75,10 +76,15 @@ const CommonDefs: React.FC = () => (
 interface CelestialProps {
   isDay: boolean;
   location?: GeoLocation | null;
+  isHomeVisible: boolean;
 }
 
-const CelestialBody: React.FC<CelestialProps> = ({ isDay, location }) => {
+const CelestialBody: React.FC<CelestialProps> = ({ isDay, location, isHomeVisible }) => {
   const [isPreviewPinned, setIsPreviewPinned] = React.useState(false);
+
+  React.useEffect(() => {
+    if (!isHomeVisible) setIsPreviewPinned(false);
+  }, [isHomeVisible]);
 
   if (isDay) {
     return (
@@ -103,6 +109,8 @@ const CelestialBody: React.FC<CelestialProps> = ({ isDay, location }) => {
     );
   }
 
+  if (!isHomeVisible) return null;
+
   // Night: Real astronomical moon phase calculated for this location & date
   const moonInfo = getMoonPhase(location);
   const { phaseType, phaseLabel, illumination, svgPath, isSouthernHemisphere } = moonInfo;
@@ -110,15 +118,18 @@ const CelestialBody: React.FC<CelestialProps> = ({ isDay, location }) => {
   return createPortal((
     <button
       type="button"
-      className="group fixed pointer-events-auto rounded-full transition-all duration-1000 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200/80 focus-visible:ring-offset-4 focus-visible:ring-offset-transparent"
+      className={`group fixed rounded-full transition-all duration-1000 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200/80 focus-visible:ring-offset-4 focus-visible:ring-offset-transparent ${
+        isHomeVisible ? 'pointer-events-auto' : 'pointer-events-none'
+      }`}
       style={{
         left: '14%',
         top: '48%',
         width: 82,
         height: 82,
-        zIndex: 60,
+        zIndex: isHomeVisible ? 60 : 0,
         filter: illumination > 5 ? 'drop-shadow(0 0 30px rgba(255, 255, 255, 0.85))' : 'drop-shadow(0 0 12px rgba(255, 255, 255, 0.25))',
       }}
+      disabled={!isHomeVisible}
       aria-label={`Current moon phase: ${phaseLabel}, ${illumination}% illuminated. Tap to ${isPreviewPinned ? 'hide' : 'show'} details.`}
       aria-describedby="moon-phase-preview"
       aria-expanded={isPreviewPinned}
@@ -850,6 +861,7 @@ export const WeatherScene: React.FC<WeatherSceneProps> = ({
   themeType,
   location,
   isDay = false,
+  isHomeVisible,
 }) => {
   // Determine city scenery archetype
   const sceneryType: SceneryType = getCitySceneryType(location);
@@ -896,7 +908,7 @@ export const WeatherScene: React.FC<WeatherSceneProps> = ({
       {isNightTime && <StarsLayer />}
 
       {/* 3. Celestial Body (Moon with exact phase for city on night, Sun for day) */}
-      <CelestialBody isDay={!isNightTime} location={location} />
+      <CelestialBody isDay={!isNightTime} location={location} isHomeVisible={isHomeVisible} />
 
       {/* 4. Drifting Clouds (for cloudy / rain / snow / storm) */}
       {(themeType.includes('cloud') || themeType === 'rain' || themeType === 'thunderstorm') && (

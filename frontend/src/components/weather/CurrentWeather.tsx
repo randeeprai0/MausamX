@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import { useWeather } from '../../context/WeatherContext';
 import { useSettings } from '../../context/SettingsContext';
-import { formatTemperature, getTemperatureUnitSymbol } from '../../utils/formatters';
+import { formatTemperature, formatTemperatureValue, getTemperatureUnitSymbol } from '../../utils/formatters';
 import { getWeatherCondition } from '../../utils/weatherConditions';
 
 const WeatherIconComponent: React.FC<{ iconName: string; className?: string }> = ({
@@ -55,13 +55,13 @@ export const CurrentWeather: React.FC = () => {
     }
   };
 
-  const rawTempNumber = Math.round(current.temperature_2m);
+  const rawTempNumber = Math.round(formatTemperatureValue(current.temperature_2m, settings.tempUnit));
   const tempUnitSym = getTemperatureUnitSymbol(settings.tempUnit);
 
   const formatMinMax = () => {
     if (todayMax === undefined || todayMin === undefined) return null;
-    const maxVal = Math.round(todayMax);
-    const minVal = Math.round(todayMin);
+    const maxVal = Math.round(formatTemperatureValue(todayMax, settings.tempUnit));
+    const minVal = Math.round(formatTemperatureValue(todayMin, settings.tempUnit));
     return `${maxVal}°/${minVal}${tempUnitSym}`;
   };
 

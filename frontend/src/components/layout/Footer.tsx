@@ -21,7 +21,7 @@ export const Footer: React.FC = () => {
           <div>
             <div className="font-bold text-slate-200">Mausam X – Smart Weather Experience</div>
             <p className="text-[11px] text-slate-500">
-              Commercial-grade meteorological intelligence platform
+              Weather forecasts and atmospheric insights
             </p>
           </div>
         </div>
@@ -79,6 +79,13 @@ export const Footer: React.FC = () => {
             <ExternalLink className="w-2.5 h-2.5" />
           </a>
         </div>
+
+        <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-4 text-[11px]">
+          <a href="/privacy-policy" className="underline underline-offset-2 hover:text-white">Privacy</a>
+          <a href="/terms-of-use" className="underline underline-offset-2 hover:text-white">Terms</a>
+          <a href="/cookie-preferences" className="underline underline-offset-2 hover:text-white">Cookie preferences</a>
+          <a href="mailto:experimentalboys98@gmail.com" className="underline underline-offset-2 hover:text-white">Contact</a>
+        </nav>
       </div>
     </footer>
   );

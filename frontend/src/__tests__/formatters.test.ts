@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { 
   formatTemperature, 
+  formatTemperatureValue,
   formatWindSpeed, 
   formatPressure, 
   getWindDirectionCardinal, 
@@ -29,6 +30,14 @@ describe('formatters utility', () => {
 
     it('handles NaN or missing gracefully', () => {
       expect(formatTemperature(NaN)).toBe('--°');
+    });
+  });
+
+  describe('formatTemperatureValue', () => {
+    it('converts Celsius values to Fahrenheit accurately', () => {
+      expect(formatTemperatureValue(0, 'fahrenheit')).toBe(32);
+      expect(formatTemperatureValue(20, 'fahrenheit')).toBe(68);
+      expect(formatTemperatureValue(100, 'fahrenheit')).toBe(212);
     });
   });
 

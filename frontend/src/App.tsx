@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { SettingsProvider } from './context/SettingsContext';
 import { WeatherProvider, useWeather } from './context/WeatherContext';
@@ -23,6 +23,7 @@ import { RegionalWeatherNews } from './components/news/RegionalWeatherNews';
 import { OutdoorActivity } from './components/insights/OutdoorActivity';
 import { FavoritesModal } from './components/modals/FavoritesModal';
 import { SettingsModal } from './components/modals/SettingsModal';
+import { LegalPage, LegalPageType } from './components/legal/LegalPage';
 import { getWeatherCondition } from './utils/weatherConditions';
 
 const queryClient = new QueryClient({
@@ -38,6 +39,20 @@ const DashboardContent: React.FC = () => {
   const { isLoading, isError, error, refetchWeather, forecast, location } = useWeather();
   const [isFavoritesOpen, setIsFavoritesOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isHomeVisible, setIsHomeVisible] = useState(true);
+  const homeRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const homeSection = homeRef.current;
+    if (!homeSection) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsHomeVisible(entry.isIntersecting && entry.intersectionRatio >= 0.5);
+    }, { threshold: 0.5 });
+
+    observer.observe(homeSection);
+    return () => observer.disconnect();
+  }, []);
 
   // Determine themeType & day/night for the scene
   const themeType = forecast?.current
@@ -49,7 +64,7 @@ const DashboardContent: React.FC = () => {
   return (
     <div className="relative min-h-screen overflow-x-hidden selection:bg-sky-500 selection:text-white">
       {/* Absolute full-screen illustrated scene background adapting to city & weather */}
-      <WeatherScene themeType={themeType} location={location} isDay={isDay} />
+      <WeatherScene themeType={themeType} location={location} isDay={isDay} isHomeVisible={isHomeVisible} />
 
       {/* Offline Status Alert Banner */}
       <OfflineBanner />
@@ -61,7 +76,7 @@ const DashboardContent: React.FC = () => {
       />
 
       {/* Hero zone — full viewport height */}
-      <main className="relative z-10 flex flex-col justify-between min-h-[85vh] md:min-h-screen">
+      <main ref={homeRef} className="relative z-10 flex flex-col justify-between min-h-[85vh] md:min-h-screen">
         {isLoading ? (
           <div className="flex-1 flex items-center justify-center pt-16">
             <LoadingSkeleton />
@@ -135,6 +150,17 @@ const DashboardContent: React.FC = () => {
 };
 
 export const App: React.FC = () => {
+  const legalPages: Record<string, LegalPageType> = {
+    '/privacy-policy': 'privacy',
+    '/terms-of-use': 'terms',
+    '/cookie-preferences': 'cookies',
+  };
+  const legalPage = legalPages[window.location.pathname.replace(/\/+$/, '')];
+
+  if (legalPage) {
+    return <LegalPage page={legalPage} />;
+  }
+
   return (
     <QueryClientProvider client={queryClient}>
       <SettingsProvider>
