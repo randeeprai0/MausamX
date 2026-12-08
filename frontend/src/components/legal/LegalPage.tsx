@@ -14,6 +14,12 @@ const pageDescriptions: Record<LegalPageType, string> = {
   cookies: 'See which browser storage Mausam X currently uses and the status of optional analytics and advertising.',
 };
 
+const legalRoutes: Array<{ page: LegalPageType; path: string; label: string }> = [
+  { page: 'privacy', path: '/privacy-policy', label: 'Privacy Policy' },
+  { page: 'terms', path: '/terms-of-use', label: 'Terms of Use' },
+  { page: 'cookies', path: '/cookie-preferences', label: 'Cookie Preferences' },
+];
+
 const LegalPage: React.FC<{ page: LegalPageType }> = ({ page }) => {
   useEffect(() => {
     const previousTitle = document.title;
@@ -36,6 +42,20 @@ const LegalPage: React.FC<{ page: LegalPageType }> = ({ page }) => {
         >
           <span aria-hidden="true">←</span> Back to Mausam X
         </a>
+        <nav aria-label="Legal pages" className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs">
+          {legalRoutes.map((route) => (
+            <a
+              key={route.page}
+              href={route.path}
+              aria-current={page === route.page ? 'page' : undefined}
+              className={`underline underline-offset-4 transition-colors ${
+                page === route.page ? 'text-white' : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              {route.label}
+            </a>
+          ))}
+        </nav>
 
         <article className="mt-6 rounded-3xl border border-white/10 bg-white/[0.04] p-5 shadow-2xl sm:p-9">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sky-300">Mausam X</p>
