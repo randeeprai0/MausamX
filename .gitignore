@@ -12,10 +12,24 @@ build
 
 # Local Environment Variables
 .env
-.env.local
-.env.*.local
+.env.*
 !.env.example
 !*/.env.example
+!**/.env.example
+
+# Local credentials and signing keys
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Local deployment configuration
+.vercel/
+
+# Personal files should not be added to the application repository
+/WhatsApp Image 2026-11-06 at 19.52.21.jpeg
 
 # Logs
 npm-debug.log*

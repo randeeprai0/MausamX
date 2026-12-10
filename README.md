@@ -170,6 +170,15 @@ npm --prefix frontend install
 npm --prefix backend install
 ```
 
+## 🔐 Secrets & GitHub
+
+- Never commit real `.env` files, API keys, passwords, access tokens, or private keys. The repository ignores `.env.*` files and common private-key formats while allowing the `.env.example` templates.
+- Keep examples limited to placeholder values. Create local `.env` files from the examples when needed, and configure deployment secrets in the hosting provider's environment settings.
+- Anything exposed through a `VITE_` variable is compiled into the browser bundle and is public. Do not put credentials or other server-only secrets in frontend environment variables; keep them on the backend.
+- This project currently calls Open-Meteo and other public data endpoints without API credentials. If credentials are introduced later, have the backend read them from environment variables rather than embedding them in source code.
+- If a secret was ever committed, deleting the file or adding an ignore rule does not remove it from Git history. Revoke or rotate it immediately, then follow GitHub's documented process for removing sensitive data from repository history.
+- Enable GitHub secret scanning and push protection in the repository settings when available.
+
 ---
 
 ## 💻 Development Commands
