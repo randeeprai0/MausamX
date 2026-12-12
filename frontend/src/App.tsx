@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { Analytics } from '@vercel/analytics/react';
 import { SettingsProvider } from './context/SettingsContext';
 import { WeatherProvider, useWeather } from './context/WeatherContext';
 import { Header } from './components/layout/Header';
@@ -168,6 +169,7 @@ export const App: React.FC = () => {
           <DashboardContent />
         </WeatherProvider>
       </SettingsProvider>
+      <Analytics />
     </QueryClientProvider>
   );
 };
