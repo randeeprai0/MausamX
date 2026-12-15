@@ -122,7 +122,7 @@ const CelestialBody: React.FC<CelestialProps> = ({ isDay, location, isHomeVisibl
         isHomeVisible ? 'pointer-events-auto' : 'pointer-events-none'
       }`}
       style={{
-        left: '14%',
+        left: '4%',
         top: '48%',
         width: 82,
         height: 82,

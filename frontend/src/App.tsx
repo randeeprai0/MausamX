@@ -43,15 +43,20 @@ const DashboardContent: React.FC = () => {
   const homeRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const homeSection = homeRef.current;
-    if (!homeSection) return;
+    const updateHomeVisibility = () => {
+      const homeSection = homeRef.current;
+      if (homeSection) {
+        setIsHomeVisible(homeSection.getBoundingClientRect().top >= -32);
+      }
+    };
 
-    const observer = new IntersectionObserver(([entry]) => {
-      setIsHomeVisible(entry.isIntersecting && entry.intersectionRatio >= 0.5);
-    }, { threshold: 0.5 });
-
-    observer.observe(homeSection);
-    return () => observer.disconnect();
+    updateHomeVisibility();
+    window.addEventListener('scroll', updateHomeVisibility, { passive: true });
+    window.addEventListener('resize', updateHomeVisibility);
+    return () => {
+      window.removeEventListener('scroll', updateHomeVisibility);
+      window.removeEventListener('resize', updateHomeVisibility);
+    };
   }, []);
 
   // Determine themeType & day/night for the scene
