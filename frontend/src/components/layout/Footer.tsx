@@ -79,8 +79,20 @@ export const Footer: React.FC = () => {
           </section>
         </div>
 
-        <div className="mt-6 border-t border-white/5 pt-4 text-[11px] text-slate-500">
-          © {new Date().getFullYear()} Mausam X. Forecast information is provided for general guidance.
+        <div className="mt-6 flex flex-col gap-2 border-t border-white/5 pt-4 text-[11px] text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Mausam X. Forecast information is provided for general guidance.</p>
+          <p>
+            Developed by{' '}
+            <a
+              href="https://www.linkedin.com/in/randeep-kumar-rai-291614321"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-medium text-slate-300 underline decoration-slate-500/40 underline-offset-4 transition-colors hover:text-sky-300"
+            >
+              Randeep Rai
+              <ExternalLink aria-hidden="true" className="h-3 w-3" />
+            </a>
+          </p>
         </div>
       </div>
     </footer>

@@ -350,30 +350,35 @@ const DriftingClouds: React.FC<{ isDay: boolean; opacity?: number }> = ({ isDay,
  * ──────────────────────────────────────────────────────────── */
 const WeatherOverlays: React.FC<{ themeType: ThemeType }> = ({ themeType }) => {
   if (themeType === 'rain' || themeType === 'thunderstorm') {
+    const isThunderstorm = themeType === 'thunderstorm';
+
     return (
       <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        {/* Diagonal rain streaks */}
-        <svg className="w-full h-full">
-          {Array.from({ length: 45 }).map((_, i) => (
-            <line
-              key={i}
-              x1={`${(i * 2.3) % 100}%`}
-              y1="-6%"
-              x2={`${((i * 2.3) + 1.2) % 100}%`}
-              y2="16%"
-              stroke="rgba(147, 210, 255, 0.45)"
-              strokeWidth="1.2"
-              strokeLinecap="round"
-              style={{
-                animation: `rainFall ${0.65 + (i % 4) * 0.12}s linear infinite`,
-                animationDelay: `${(i * 0.07) % 0.8}s`,
-              }}
-            />
-          ))}
-        </svg>
+        <div
+          className="absolute inset-0"
+          style={{
+            background: 'linear-gradient(180deg, rgba(8, 18, 32, 0.18), rgba(8, 18, 32, 0.03) 48%, rgba(8, 18, 32, 0.16))',
+          }}
+        />
+
+        {/* Individually animated drops avoid SVG edge wrapping and add depth. */}
+        {Array.from({ length: isThunderstorm ? 68 : 48 }).map((_, i) => (
+          <span
+            key={i}
+            className="absolute top-0 block w-px rounded-full bg-gradient-to-b from-transparent via-sky-100/70 to-sky-200/20"
+            style={{
+              left: `${(i * 2.17) % 100}%`,
+              top: `-${(i % 7) * 12}px`,
+              height: `${14 + (i % 5) * 4}px`,
+              opacity: 0.3 + (i % 4) * 0.1,
+              animation: `rainDrift ${1.2 + (i % 5) * 0.16}s linear infinite`,
+              animationDelay: `-${(i % 12) * 0.17}s`,
+            }}
+          />
+        ))}
 
         {/* Soft, calming sheet lightning for thunderstorm (non-distracting, soothing) */}
-        {themeType === 'thunderstorm' && (
+        {isThunderstorm && (
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
